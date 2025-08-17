@@ -1,0 +1,146 @@
+
+/* =======================
+   Variables & Base
+======================= */
+:root{
+  --primary:#0F172A;
+  --primary-light:#1E293B;
+  --accent:#2563EB;
+  --highlight:#F97316;
+  --bg-light:#F8FAFC;
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background-color:var(--bg-light);
+  color:#334155;
+  transition:all .4s ease;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+body.dark{background-color:var(--primary);color:#E2E8F0;}
+h1,h2,h3,h4{font-family:'Poppins',sans-serif;}
+
+/* Accent Utility Helpers */
+.text-accent{color:var(--accent)!important;}
+.bg-accent{background-color:var(--accent)!important;color:#fff;}
+.border-accent{border-color:var(--accent)!important;}
+.hover\:bg-accent:hover{background-color:var(--accent)!important;color:#fff;}
+.hover\:text-accent:hover{color:var(--accent)!important;}
+
+/* =======================
+   Glass & Cards
+======================= */
+.glass-card{
+  background:rgba(255,255,255,0.08);
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  border-radius:16px;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.glass-card-dark{background:rgba(15,23,42,0.7);}
+
+.project-card{
+  transition:all .3s ease;
+  transform-style:preserve-3d;
+}
+.project-card:hover{
+  transform:translateY(-5px) rotateX(5deg);
+  box-shadow:0 25px 50px -12px rgba(0,0,0,.25);
+}
+
+/* =======================
+   Micro-interactions
+======================= */
+.typewriter{
+  border-right:.15em solid var(--accent);
+  animation:blink-caret .75s step-end infinite;
+}
+@keyframes blink-caret{from,to{border-color:transparent}50%{border-color:var(--accent);}}
+
+.ripple{position:relative;overflow:hidden;}
+.ripple:after{
+  content:"";display:block;position:absolute;width:100%;height:100%;top:0;left:0;pointer-events:none;
+  background-image:radial-gradient(circle,#fff 10%,transparent 10.01%);
+  background-repeat:no-repeat;background-position:50%;transform:scale(10,10);opacity:0;
+  transition:transform .5s,opacity 1s;
+}
+.ripple:active:after{transform:scale(0,0);opacity:.2;transition:0s;}
+
+.skill-badge{transition:all .3s ease;box-shadow:0 4px 6px -1px rgba(0,0,0,.1);}
+.skill-badge:hover{transform:translateY(-2px);box-shadow:0 10px 15px -3px rgba(0,0,0,.1);}
+
+.testimonial-slide{min-width:100%;transition:transform .5s ease;}
+
+/* =======================
+   Qirxoon Enhancements
+======================= */
+
+/* Navigation Links underline slide */
+.nav-link{position:relative;transition:color .3s ease;}
+.nav-link::after{
+  content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--accent);
+  transition:width .3s ease;
+}
+.nav-link:hover::after{width:100%;}
+
+/* Buttons ripple (stronger) */
+button.ripple{position:relative;overflow:hidden;}
+button.ripple::before{
+  content:"";position:absolute;width:0;height:0;top:50%;left:50%;
+  transform:translate(-50%,-50%);background:rgba(255,255,255,.4);border-radius:50%;
+  transition:width .6s ease,height .6s ease,opacity .6s ease;
+}
+button.ripple:active::before{width:320px;height:320px;opacity:0;}
+
+/* Hero image glow */
+#home img{transition:transform .5s ease,filter .5s ease;}
+#home img:hover{transform:scale(1.05);filter:brightness(1.08);}
+
+/* Project card premium hover */
+.project-card{
+  background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(0,0,0,.04));
+  border-radius:20px;
+  transition:transform .4s ease, box-shadow .4s ease;
+}
+.project-card:hover{
+  transform:translateY(-8px) scale(1.02);
+  box-shadow:0 15px 40px rgba(0,0,0,.25);
+}
+
+/* Service card lift */
+.service-card{background:rgba(255,255,255,.05);transition:transform .3s ease, box-shadow .3s ease;}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,.2);}
+
+/* Testimonials center emphasis */
+.testimonial-slide{opacity:.5;transform:scale(.98);}
+.testimonial-slide.active{opacity:1;transform:scale(1);}
+
+/* Back-to-top glow */
+#back-to-top{
+  box-shadow:0 10px 25px rgba(37,99,235,.4);
+  transition:transform .3s ease, box-shadow .3s ease;
+}
+#back-to-top:hover{transform:scale(1.1);box-shadow:0 15px 30px rgba(37,99,235,.6);}
+
+/* Footer subtle divider */
+footer{position:relative;}
+footer::before{
+  content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);
+}
+
+/* Scroll margin for anchored sections */
+.rounded-xl,.rounded-lg,.rounded-full{scroll-margin-top:100px;}
+
+/* Crisp images */
+img{image-rendering:-webkit-optimize-contrast;}
+
+/* Dark mode radial ambient */
+html.dark body{
+  background:
+    radial-gradient(1200px 600px at 10% 0%, rgba(37,99,235,0.08), transparent 60%),
+    radial-gradient(900px 500px at 90% 10%, rgba(249,115,22,0.06), transparent 60%),
+    var(--primary);
+}

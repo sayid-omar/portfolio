@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV — Sayid Omar Ibrahim</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="cv.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <div class="cv" id="cv">
+    <header>
+      <h1 id="name">Sayid Omar Ibrahim</h1>
+      <div class="role" id="title">Full-Stack Developer</div>
+      <div class="summary" id="summary">Building modern web & mobile solutions with PHP/Laravel, JavaScript/React, Flutter & MySQL/MongoDB. Passionate about clean code, accessible UI, and measurable business impact.</div>
+    </header>
+
+    <div class="controls">
+      <button id="btn-lang-so">SO</button>
+      <button id="btn-lang-en">EN</button>
+      <button class="primary" id="btn-print"><i class="fa fa-file-pdf"></i> Print / Save PDF</button>
+    </div>
+
+    <section class="main">
+      <aside class="sidebar">
+        <div class="block">
+          <div class="section-title" data-i18n="contact">Contact</div>
+          <div class="kv"><i class="fa fa-location-dot"></i><span id="location">Mogadishu, Somalia</span></div>
+          <div class="kv"><i class="fa fa-envelope"></i><a id="email" href="mailto:hello@sayidomar.com">hello@sayidomar.com</a></div>
+          <div class="kv"><i class="fa fa-phone"></i><a id="phone" href="tel:+252611234567">+252 61 123 4567</a></div>
+          <div class="kv"><i class="fab fa-github"></i><a id="github" href="#" target="_blank" rel="noopener">github.com/sayidomar</a></div>
+          <div class="kv"><i class="fab fa-linkedin"></i><a id="linkedin" href="#" target="_blank" rel="noopener">linkedin.com/in/sayidomar</a></div>
+          <div class="kv"><i class="fab fa-whatsapp"></i><a id="whatsapp" href="https://wa.me/252611234567" target="_blank" rel="noopener">WhatsApp</a></div>
+        </div>
+
+        <div class="block">
+          <div class="section-title" data-i18n="skills">Skills</div>
+          <div class="tags" id="skills"></div>
+        </div>
+
+        <div class="block">
+          <div class="section-title" data-i18n="tools">Tools</div>
+          <div class="tags" id="tools"></div>
+        </div>
+
+        <div class="block">
+          <div class="section-title" data-i18n="languages">Languages</div>
+          <div id="languages"></div>
+        </div>
+
+        <div class="block">
+          <div class="section-title" data-i18n="certs">Certifications</div>
+          <div id="certs"></div>
+        </div>
+      </aside>
+
+      <article class="content">
+        <div class="block">
+          <div class="section-title" data-i18n="experience">Experience</div>
+          <div id="experience"></div>
+        </div>
+
+        <div class="block">
+          <div class="section-title" data-i18n="projects">Selected Projects</div>
+          <div id="projects"></div>
+        </div>
+
+        <div class="block">
+          <div class="section-title" data-i18n="education">Education</div>
+          <div id="education"></div>
+        </div>
+
+        <div class="block">
+          <div class="section-title" data-i18n="awards">Awards</div>
+          <div id="awards"></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="footer-note" id="footnote">
+      References available upon request.
+    </div>
+  </div>
+
+  <script>
+    const i18n = {
+      en: {
+        contact: "Contact", skills: "Skills", tools: "Tools", languages: "Languages", certs: "Certifications",
+        experience: "Experience", projects: "Selected Projects", education: "Education", awards: "Awards",
+        refs: "References available upon request."
+      },
+      so: {
+        contact: "Xiriir", skills: "Xirfado", tools: "Qalab", languages: "Luqado", certs: "Shahaadooyin",
+        experience: "Khibrad", projects: "Mashaariic La Doortay", education: "Waxbarasho", awards: "Ab

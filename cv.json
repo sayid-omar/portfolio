@@ -1,0 +1,101 @@
+{
+  "name": "Sayid Omar Ibrahim",
+  "title": { "en": "Full-Stack Developer", "so": "Horumariye Full-Stack" },
+  "summary": {
+    "en": "Full-stack developer building modern web & mobile apps with PHP/Laravel, JavaScript/React, Flutter and MySQL/MongoDB. Focused on clean code, performance, and business impact.",
+    "so": "Horumariye full-stack ah oo dhisa web & mobile apps casri ah (PHP/Laravel, JavaScript/React, Flutter, MySQL/MongoDB). Diiradda saara nadiifinta koodhka, waxqabadka iyo saameyn ganacsi."
+  },
+  "location": "Mogadishu, Somalia",
+  "email": "hello@sayidomar.com",
+  "phone": "+252 61 123 4567",
+  "links": {
+    "github": "https://github.com/your-username",
+    "linkedin": "https://www.linkedin.com/in/your-profile",
+    "whatsapp": "https://wa.me/252611234567"
+  },
+  "skills": ["PHP","Laravel","JavaScript","React","Node.js","Flutter","Dart","MySQL","MongoDB","Firebase","Tailwind CSS","REST APIs","JWT/Auth","Payments"],
+  "tools": ["Git","GitHub","Docker","Nginx","Figma","Postman","CI/CD","Linux","VS Code"],
+  "languages": [
+    { "name": "Somali", "level": { "en": "Native", "so": "Hooyo" } },
+    { "name": "English", "level": { "en": "Professional", "so": "Xirfadle" } }
+  ],
+  "certifications": [
+    { "name": "Meta Front-End Professional Certificate", "issuer": "Coursera/Meta", "year": 2024 },
+    { "name": "Google Mobile Web Specialist", "issuer": "Google", "year": 2023 }
+  ],
+  "experience": [
+    {
+      "company": "Barwaaqo Group",
+      "location": "Mogadishu",
+      "period": "2023 — Present",
+      "role": { "en": "Full-Stack Developer", "so": "Horumariye Full-Stack" },
+      "bullets": {
+        "en": [
+          "Built an e-commerce admin dashboard (PHP/Laravel + MySQL) handling 3× more transactions with zero downtime.",
+          "Designed REST APIs and integrated local payments (EVC Plus, E-Dahab) with secure authentication (JWT).",
+          "Implemented analytics with actionable KPIs, cutting manual reporting time by 70%."
+        ],
+        "so": [
+          "Dhisay dashboard maamul e-commerce (PHP/Laravel + MySQL) oo qaada 3× macaamil badan iyada oo aan hoos u dhicin.",
+          "Naqshadeeyay REST APIs, kuna xirey EVC Plus/E-Dahab iyo ilaalin (JWT).",
+          "Hirgeliyay analytics iyo KPIs, hoos u dhigay warbixin gacanta 70%."
+        ]
+      },
+      "stack": ["PHP","Laravel","MySQL","Tailwind","REST"]
+    },
+    {
+      "company": "Hano Academy",
+      "location": "Mogadishu",
+      "period": "2022 — 2023",
+      "role": { "en": "Mobile Developer (Flutter)", "so": "Horumariye Moobil (Flutter)" },
+      "bullets": {
+        "en": [
+          "Launched a parent communication app with push notifications and biometric auth.",
+          "Built offline-first attendance and grade features with Firebase sync.",
+          "Trained staff and delivered admin panel for content updates."
+        ],
+        "so": [
+          "Soo saaray app waalidka (push notifications, biometric auth).",
+          "Sameeyay attendance/grade offline-first oo la hagaajiyea Firebase sync.",
+          "Tababaray shaqaalaha, kana dhisay admin panel."
+        ]
+      },
+      "stack": ["Flutter","Dart","Firebase"]
+    }
+  ],
+  "projects": [
+    {
+      "name": "E-Commerce Dashboard",
+      "desc": {
+        "en": "Admin interface with real-time sales, inventory, and order management. Role-based access and audit logs.",
+        "so": "Interface maamul oo leh iib waqtiga-dhabta, keydin iyo dalabyo. Helitaan ku saleysan door iyo diiwaan raad."
+      },
+      "stack": ["PHP","Laravel","MySQL","Chart.js"],
+      "link": "#"
+    },
+    {
+      "name": "EVC Plus Mobile",
+      "desc": {
+        "en": "Flutter app enabling secure EVC Plus transfers, biometric login, and transaction history.",
+        "so": "App Flutter oo lacag diris EVC Plus ah, biometric login, iyo taariikh hawlgallo."
+      },
+      "stack": ["Flutter","Dart","Firebase"],
+      "link": "#"
+    },
+    {
+      "name": "Mogadishu Real Estate",
+      "desc": {
+        "en": "Property listing portal with advanced filters, 3D tours, and private messaging.",
+        "so": "Madal guryo leh shaandhooyin horumarsan, 3D tours, iyo fariin sir ah."
+      },
+      "stack": ["React","Node.js","MongoDB"],
+      "link": "#"
+    }
+  ],
+  "education": [
+    { "degree": "B.Sc. in Computer Science", "school": "SIMAD University (example)", "location": "Mogadishu", "period": "2019 — 2023", "notes": "" }
+  ],
+  "awards": [
+    { "title": "Top Developer Award", "org": "Local Tech Community", "year": 2023, "notes": "Recognized for contributions to OSS and mentorship." }
+  ]
+}

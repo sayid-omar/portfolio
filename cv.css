@@ -1,0 +1,26 @@
+@page { size: A4; margin: 16mm; }
+:root { --text:#0f172a; --muted:#475569; --accent:#2563EB; --bg:#ffffff; --chip:#eef2ff; }
+* { box-sizing: border-box; }
+html,body { margin:0; padding:0; background:#f5f7fb; color:var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; }
+a { color: var(--accent); text-decoration: none; }
+.cv { width:100%; max-width:900px; margin:24px auto; background:var(--bg); box-shadow:0 10px 30px rgba(15,23,42,.08); border-radius:16px; overflow:hidden; }
+header { padding:32px 32px 24px; background:linear-gradient(135deg, rgba(37,99,235,.10), transparent); }
+h1 { margin:0; font-family:Poppins, Inter, sans-serif; font-size:32px; letter-spacing:.2px; }
+.role { color:var(--accent); font-weight:600; margin-top:6px; }
+.summary { color:var(--muted); margin-top:12px; line-height:1.6; }
+.main { display:grid; grid-template-columns:280px 1fr; gap:28px; padding:24px 32px 32px; }
+.section-title { font-family:Poppins, Inter, sans-serif; font-size:14px; letter-spacing:.12em; color:var(--accent); text-transform:uppercase; margin:18px 0 10px; }
+.sidebar .block, .content .block { margin-bottom:18px; }
+.item { margin-bottom:14px; }
+.item h3 { margin:0; font-size:15px; }
+.item .meta { color:var(--muted); font-size:12px; margin-top:4px; }
+.item .desc { color:#1f2937; margin-top:6px; line-height:1.55; }
+.tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.tag { font-size:12px; padding:6px 10px; border-radius:999px; background:var(--chip); border:1px solid rgba(37,99,235,.15); }
+.kv { display:grid; grid-template-columns:24px 1fr; gap:10px; align-items:start; margin:8px 0; color:var(--muted); font-size:14px; }
+.kv i { color:var(--accent); margin-top:2px; }
+.footer-note { color:var(--muted); font-size:12px; padding:12px 32px 24px; }
+.controls { display:flex; gap:10px; padding:10px 32px; border-top:1px dashed #e5e7eb; background:#fafafa; }
+.controls button { padding:10px 14px; border-radius:10px; border:1px solid #e5e7eb; background:white; cursor:pointer; }
+.controls button.primary { background:var(--accent); color:white; border-color:transparent; }
+@media print { html, body { background:white; } .cv { max-width: initial; margin:0; box-shadow:none; border-radius:0; } .controls { display:none; } }

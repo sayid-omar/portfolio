@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sayid Omar Ibrahim — Developer Portfolio</title>
+  <meta name="description" content="Modern portfolio of Sayid Omar — full-stack developer building e-commerce, dashboards, and Android apps.">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- jsPDF for client-side CV generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" integrity="sha512-NAFHjwJ4w2v1dP7lptYvTQxwTnqQ9dFukW4y8KfK2tOD5+O1zS5+Ew2l0g8Yw3rV1Q8FfNDu+f6n9Gk7Qh6L0w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark:bg-gray-900 dark:text-gray-100">
+  <!-- Navigation -->
+  <nav class="fixed w-full z-10 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold text-gray-800 dark:text-white hover:text-accent">
+        Sayid<span class="text-accent">Omar</span>
+      </a>
+      
+      <div class="hidden md:flex space-x-8">
+        <a href="#home" class="nav-link font-medium hover:text-accent" data-i18n="nav_home">Home</a>
+        <a href="#about" class="nav-link font-medium hover:text-accent" data-i18n="nav_about">About</a>
+        <a href="#skills" class="nav-link font-medium hover:text-accent" data-i18n="nav_skills">Skills</a>
+        <a href="#projects" class="nav-link font-medium hover:text-accent" data-i18n="nav_projects">Projects</a>
+        <a href="#contact" class="nav-link font-medium hover:text-accent" data-i18n="nav_contact">Contact</a>
+      </div>
+      
+      <div class="flex items-center space-x-4">
+        <button id="theme-toggle" class="p-2 rounded-full bg-gray-200 dark:bg-gray-700" title="Toggle theme">
+          <i class="fas fa-moon dark:hidden"></i>
+          <i class="fas fa-sun hidden dark:block text-yellow-300"></i>
+        </button>
+        
+        <div class="flex space-x-2">
+          <button id="btn-so" class="border border-accent px-3 py-1 rounded-md text-sm font-medium text-accent hover:bg-accent hover:text-white">SO</button>
+          <button id="btn-en" class="border border-gray-300 px-3 py-1 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-700">EN</button>
+        </div>
+        
+        <button class="md:hidden p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="pt-32 pb-20 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div class="order-2 md:order-1 flex justify-center md:justify-start">
+        <div class="relative">
+          <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-accent/30 p-1">
+            <div class="w-full h-full rounded-full overflow-hidden relative group">
+              <img src="omar.jpg" 
+                   alt="Portrait of Sayid Omar Ibrahim" 
+                   class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-accent/20 group-hover:bg-transparent transition-all duration-300"></div>
+            </div>
+          </div>
+          <div class="absolute -inset-4 rounded-full border border-accent/30 animate-pulse pointer-events-none"></div>
+        </div>
+      </div>
+      
+      <div class="order-1 md:order-2">
+        <div class="text-sm font-semibold text-accent mb-2" data-i18n="hello_im">HELLO, I'M</div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">
+          Sayid Omar <span class="text-accent">Ibrahim</span>
+        </h1>
+        
+        <div class="text-xl mb-6">
+          <span id="typewriter" class="typewriter"></span>
+        </div>
+        
+        <p class="text-gray-600 dark:text-gray-300 mb-8 max-w-lg" data-i18n="hero_blurb">
+          Full-Stack Web Developer specializing in PHP, MySQL, JavaScript, and Flutter. Building impactful digital solutions with clean code and intuitive design.
+        </p>
+        
+        <div class="flex flex-wrap gap-4">
+          <a class="ripple bg-accent hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all shadow-lg" href="https://wa.me/252613656655?text=Salaan%20Sayid%2C%20waxaan%20hayaa%20mashruuc%20aan%20kaala%20hadlo" target="_blank" rel="noopener" data-i18n="btn_hire">
+            Hire Me (WhatsApp)
+          </a>
+         <!-- beddel button-kii hore -->
+<a href="cv_template/cv.html"
+   target="_blank" rel="noopener"
+   class="ripple border border-accent text-accent dark:text-white hover:bg-accent hover:text-white font-semibold py-3 px-6 rounded-lg transition-all">
+  Download CV
+</a>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-20 px-6 bg-gray-50 dark:bg-gray-800">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12">
+        <span data-i18n="about_title_1">About</span> <span class="text-accent" data-i18n="about_title_2">Me</span>
+      </h2>
+      
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <h3 class="text-2xl font-semibold mb-4" data-i18n="who_am_i">Who am I?</h3>
+          <div class="space-y-4 text-gray-700 dark:text-gray-300">
+            <p class="text-justify" data-i18n="about_p1">
+              I'm Sayid Omar Ibrahim, a passionate full-stack developer from Somalia with expertise in building modern web applications and mobile solutions. My journey in tech began when I was 16, and since then I've honed my skills across multiple stacks.
+            </p>
+            <p class="text-justify" data-i18n="about_p2">
+              I take pride in writing clean, efficient code and creating user-friendly interfaces. When I'm not coding, you can find me contributing to open-source projects, learning new technologies, or helping other developers grow.
+            </p>
+            <p class="text-justify" data-i18n="about_p3">
+              <strong>Alhamdulillah</strong>, my work has helped businesses across Somalia digitize their operations and reach wider audiences through custom e-commerce solutions.
+            </p>
+          </div>
+        </div>
+        
+        <div class="grid grid-cols-3 gap-4 text-center">
+          <div class="glass-card p-6 rounded-xl">
+            <div class="text-4xl font-bold text-accent mb-2"><span class="counter" data-target="3">0</span>+</div>
+            <div class="text-sm" data-i18n="kpi_years">Years Experience</div>
+          </div>
+          <div class="glass-card p-6 rounded-xl">
+            <div class="text-4xl font-bold text-accent mb-2"><span class="counter" data-target="25">0</span>+</div>
+            <div class="text-sm" data-i18n="kpi_projects">Projects Completed</div>
+          </div>
+          <div class="glass-card p-6 rounded-xl">
+            <div class="text-4xl font-bold text-accent mb-2"><span class="counter" data-target="15">0</span>+</div>
+            <div class="text-sm" data-i18n="kpi_clients">Happy Clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4" data-i18n="skills_title">My <span class="text-accent">Skills</span></h2>
+      <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12" data-i18n="skills_blurb">
+        Here are the technologies I work with regularly to bring digital products to life.
+      </p>
+      
+      <div class="grid md:grid-cols-2 gap-8">
+        <div>
+          <h3 class="text-xl font-semibold mb-4" data-i18n="technical_skills">Technical Skills</h3>
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-medium">PHP & Laravel</span>
+                <span>90%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
+                <div class="bg-accent h-2.5 rounded-full" style="width: 90%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-medium">MySQL & MongoDB</span>
+                <span>85%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
+                <div class="bg-accent h-2.5 rounded-full" style="width: 85%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-1">
+                <span class="font-medium">JavaScript & React</span>
+                <span>88%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5 dark:bg-gray-700">
+                <div class="bg-accent h-2.5 rounded-full" style="width: 88%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div>
+          <h3 class="text-xl font-semibold mb-4" data-i18n="other_skills">Other Skills</h3>
+          <div class="flex flex-wrap gap-3">
+            <span class="skill-badge bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 px-4 py-2 rounded-full">HTML5</span>
+            <span class="skill-badge bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-100 px-4 py-2 rounded-full">CSS3</span>
+            <span class="skill-badge bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-100 px-4 py-2 rounded-full">JavaScript</span>
+            <span class="skill-badge bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 px-4 py-2 rounded-full">Flutter</span>
+            <span class="skill-badge bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 px-4 py-2 rounded-full">UI/UX Design</span>
+            <span class="skill-badge bg-indigo-100 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-100 px-4 py-2 rounded-full">Payment Integration</span>
+            <span class="skill-badge bg-pink-100 dark:bg-pink-900 text-pink-800 dark:text-pink-100 px-4 py-2 rounded-full">EVC Plus</span>
+            <span class="skill-badge bg-teal-100 dark:bg-teal-900 text-teal-800 dark:text-teal-100 px-4 py-2 rounded-full">E-Dahab</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 px-6 bg-gray-50 dark:bg-gray-800">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4" data-i18n="projects_title">Recent <span class="text-accent">Projects</span></h2>
+      <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12" data-i18n="projects_blurb">
+        Some of my featured work. Each project represents unique challenges and solutions.
+      </p>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Project 1 -->
+        <div class="project-card glass-card p-6 rounded-xl group">
+          <div class="mb-4 overflow-hidden rounded-lg">
+            <img src="dashboard.jpeg" 
+                 alt="E-commerce dashboard screenshot"
+                 class="w-full h-auto group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="proj1_title">E-Commerce Dashboard</h3>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-xs bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 px-2 py-1 rounded">PHP</span>
+            <span class="text-xs bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-100 px-2 py-1 rounded">JavaScript</span>
+            <span class="text-xs bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-100 px-2 py-1 rounded">MySQL</span>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300 mb-4" data-i18n="proj1_desc">
+            Comprehensive admin dashboard for Somali e-commerce platform with real-time analytics and order management.
+          </p>
+          <div class="flex justify-between">
+            <a href="#" class="text-accent hover:underline font-medium" data-i18n="live_demo">Live Demo</a>
+            <a href="#" class="text-gray-500 hover:text-accent"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        
+        <!-- Project 2 -->
+        <div class="project-card glass-card p-6 rounded-xl group">
+          <div class="mb-4 overflow-hidden rounded-lg">
+            <img src="evc.jpeg" 
+                 alt="EVC Plus mobile app screens"
+                 class="w-full h-auto group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="proj2_title">EVC Plus Mobile</h3>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-xs bg-blue-500 text-white px-2 py-1 rounded">Flutter</span>
+            <span class="text-xs bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 px-2 py-1 rounded">Dart</span>
+            <span class="text-xs bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-100 px-2 py-1 rounded">Firebase</span>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300 mb-4" data-i18n="proj2_desc">
+            Mobile application for seamless EVC Plus money transfers with biometric authentication and transaction history.
+          </p>
+          <div class="flex justify-between">
+            <a href="#" class="text-accent hover:underline font-medium" data-i18n="live_demo">Live Demo</a>
+            <a href="#" class="text-gray-500 hover:text-accent"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        
+        <!-- Project 3 -->
+        <div class="project-card glass-card p-6 rounded-xl group">
+          <div class="mb-4 overflow-hidden rounded-lg">
+            <img src="real.jpeg" 
+                 alt="Mogadishu real estate modern listings"
+                 class="w-full h-auto group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <h3 class="text-xl font-bold mb-2" data-i18n="proj3_title">Mogadishu Real Estate</h3>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="text-xs bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-100 px-2 py-1 rounded">React</span>
+            <span class="text-xs bg-purple-100 dark:bg-purple-900 text-purple-800 dark:text-purple-100 px-2 py-1 rounded">Node.js</span>
+            <span class="text-xs bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-100 px-2 py-1 rounded">MongoDB</span>
+          </div>
+          <p class="text-gray-600 dark:text-gray-300 mb-4" data-i18n="proj3_desc">
+            Property listing platform for Mogadishu with advanced search, virtual tours, and secure messaging.
+          </p>
+          <div class="flex justify-between">
+            <a href="#" class="text-accent hover:underline font-medium" data-i18n="live_demo">Live Demo</a>
+            <a href="#" class="text-gray-500 hover:text-accent"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4" data-i18n="services_title">My <span class="text-accent">Services</span></h2>
+      <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12" data-i18n="services_blurb">
+        Professional services tailored to meet your digital needs and business goals.
+      </p>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Service 1 -->
+        <div class="service-card glass-card p-8 rounded-xl hover:shadow-lg transition-all">
+          <div class="text-4xl text-accent mb-4"><i class="fas fa-code"></i></div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="svc_web_title">Web Development</h3>
+          <p class="text-gray-600 dark:text-gray-300" data-i18n="svc_web_desc">
+            Custom websites and web applications built with modern technologies, optimized for performance and user experience.
+          </p>
+        </div>
+        
+        <!-- Service 2 -->
+        <div class="service-card glass-card p-8 rounded-xl hover:shadow-lg transition-all">
+          <div class="text-4xl text-accent mb-4"><i class="fas fa-shopping-cart"></i></div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="svc_ecom_title">E-commerce Systems</h3>
+          <p class="text-gray-600 dark:text-gray-300" data-i18n="svc_ecom_desc">
+            Complete online store solutions with payment gateways, inventory management, and mobile responsiveness.
+          </p>
+        </div>
+        
+        <!-- Service 3 -->
+        <div class="service-card glass-card p-8 rounded-xl hover:shadow-lg transition-all">
+          <div class="text-4xl text-accent mb-4"><i class="fas fa-money-bill-wave"></i></div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="svc_pay_title">Payment Integration</h3>
+          <p class="text-gray-600 dark:text-gray-300" data-i18n="svc_pay_desc">
+            Secure integration of local payment solutions like EVC Plus, E-Dahab, and international payment gateways.
+          </p>
+        </div>
+        
+        <!-- Service 4 -->
+        <div class="service-card glass-card p-8 rounded-xl hover:shadow-lg transition-all">
+          <div class="text-4xl text-accent mb-4"><i class="fas fa-chart-line"></i></div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="svc_admin_title">Admin Dashboards</h3>
+          <p class="text-gray-600 dark:text-gray-300" data-i18n="svc_admin_desc">
+            Powerful admin interfaces with data visualization, user management, and business intelligence features.
+          </p>
+        </div>
+        
+        <!-- Service 5 -->
+        <div class="service-card glass-card p-8 rounded-xl hover:shadow-lg transition-all">
+          <div class="text-4xl text-accent mb-4"><i class="fas fa-mobile-alt"></i></div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="svc_app_title">Android Apps</h3>
+          <p class="text-gray-600 dark:text-gray-300" data-i18n="svc_app_desc">
+            Native mobile applications developed with Flutter for seamless performance across all devices.
+          </p>
+        </div>
+        
+        <!-- Service 6 -->
+        <div class="service-card glass-card p-8 rounded-xl hover:shadow-lg transition-all">
+          <div class="text-4xl text-accent mb-4"><i class="fas fa-pencil-ruler"></i></div>
+          <h3 class="text-xl font-bold mb-3" data-i18n="svc_ui_title">UI/UX Design</h3>
+          <p class="text-gray-600 dark:text-gray-300" data-i18n="svc_ui_desc">
+            Beautiful and intuitive user interfaces designed to enhance usability and maximize user engagement.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section id="testimonials" class="py-20 px-6 bg-gray-50 dark:bg-gray-800">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4" data-i18n="testimonials_title">Client <span class="text-accent">Testimonials</span></h2>
+      <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12" data-i18n="testimonials_blurb">
+        What people say about working with me and the results they achieved.
+      </p>
+      
+      <div class="relative overflow-hidden">
+        <div class="flex transition-transform duration-300 ease-in-out" id="testimonial-carousel">
+          <!-- Slides (texts remain in EN as quotes) -->
+          <div class="testimonial-slide flex-shrink-0 w-full">
+            <div class="glass-card p-8 rounded-xl max-w-3xl mx-auto">
+              <div class="flex items-center mb-6">
+                <img src="https://placehold.co/60x60" alt="Ahmed Mohamed" class="w-12 h-12 rounded-full mr-4">
+                <div>
+                  <h4 class="font-bold">Ahmed Mohamed</h4>
+                  <p class="text-sm text-gray-500">CEO, Barwaaqo Group</p>
+                </div>
+              </div>
+              <p class="text-gray-700 dark:text-gray-300 italic">
+                "Sayid transformed our e-commerce platform with his expertise in PHP and MySQL. His attention to detail and problem-solving skills are exceptional. The new system handles 3x more transactions with zero downtime."
+              </p>
+            </div>
+          </div>
+          <div class="testimonial-slide flex-shrink-0 w-full">
+            <div class="glass-card p-8 rounded-xl max-w-3xl mx-auto">
+              <div class="flex items-center mb-6">
+                <img src="https://placehold.co/60x60" alt="Dr. Amina Hassan" class="w-12 h-12 rounded-full mr-4">
+                <div>
+                  <h4 class="font-bold">Dr. Amina Hassan</h4>
+                  <p class="text-sm text-gray-500">Director, Hano Academy</p>
+                </div>
+              </div>
+              <p class="text-gray-700 dark:text-gray-300 italic">
+                "Working with Sayid on our school management system was a pleasure. He delivered ahead of schedule and trained our staff thoroughly. The Flutter app he built for parent communication has been a game-changer."
+              </p>
+            </div>
+          </div>
+          <div class="testimonial-slide flex-shrink-0 w-full">
+            <div class="glass-card p-8 rounded-xl max-w-3xl mx-auto">
+              <div class="flex items-center mb-6">
+                <img src="https://placehold.co/60x60" alt="Omar Farah" class="w-12 h-12 rounded-full mr-4">
+                <div>
+                  <h4 class="font-bold">Omar Farah</h4>
+                  <p class="text-sm text-gray-500">Founder, SomaliPay</p>
+                </div>
+              </div>
+              <p class="text-gray-700 dark:text-gray-300 italic">
+                "Sayid's integration of multiple payment gateways including EVC Plus was flawless. His understanding of both technical and business requirements made this complex project a success. Highly recommended!"
+              </p>
+            </div>
+          </div>
+        </div>
+        
+        <button id="testimonial-prev" class="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 bg-white dark:bg-gray-700 p-2 rounded-full shadow-lg">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+        <button id="testimonial-next" class="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 bg-white dark:bg-gray-700 p-2 rounded-full shadow-lg">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+      
+      <div class="flex justify-center mt-6 space-x-2">
+        <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300 active:bg-accent" data-index="0"></button>
+        <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300" data-index="1"></button>
+        <button class="testimonial-dot w-3 h-3 rounded-full bg-gray-300" data-index="2"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-4" data-i18n="contact_title">Get In <span class="text-accent">Touch</span></h2>
+      <p class="text-center text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-12" data-i18n="contact_blurb">
+        Have a project in mind or want to discuss potential collaboration? I'd love to hear from you.
+      </p>
+      
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <form id="contact-form" class="space-y-6">
+            <div>
+              <label for="name" class="block mb-2 font-medium" data-i18n="label_name">Your Name</label>
+              <input type="text" id="name" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Ali Mohamed">
+            </div>
+            <div>
+              <label for="email" class="block mb-2 font-medium" data-i18n="label_email">Email Address</label>
+              <input type="email" id="email" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-accent" placeholder="you@example.com">
+            </div>
+            <div>
+              <label for="message" class="block mb-2 font-medium" data-i18n="label_message">Your Message</label>
+              <textarea id="message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-accent" placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button type="submit" class="ripple bg-accent hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg transition-all w-full" data-i18n="btn_send">
+              Send Message
+            </button>
+          </form>
+        </div>
+        
+        <div class="space-y-8">
+          <div class="glass-card p-6 rounded-xl">
+            <h3 class="text-xl font-bold mb-4" data-i18n="contact_info">Contact Information</h3>
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="text-accent mr-4 mt-1"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <h4 class="font-medium" data-i18n="location">Location</h4>
+                  <p class="text-gray-600 dark:text-gray-300">Mogadishu, Somalia</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="text-accent mr-4 mt-1"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <h4 class="font-medium">Email</h4>
+                  <p class="text-gray-600 dark:text-gray-300">sayidomar.ios@gmail.com</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="text-accent mr-4 mt-1"><i class="fab fa-whatsapp"></i></div>
+                <div>
+                  <h4 class="font-medium">WhatsApp</h4>
+                  <p class="text-gray-600 dark:text-gray-300">+252 61 3656655</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="text-accent mr-4 mt-1"><i class="fab fa-tiktok"></i></div>
+                <div>
+                  <h4 class="font-medium">TikTok</h4>
+                  <p class="text-gray-600 dark:text-gray-300">@sayidomar825</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="text-center">
+            <div class="flex justify-center space-x-6">
+              <a href="#" class="social-icon w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-accent hover:text-white transition-all"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-icon w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-blue-500 hover:text-white transition-all"><i class="fab fa-linkedin-in"></i></a>
+              <a href="https://www.youtube.com/@SayidOmarIbrahim" class="social-icon w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-red-500 hover:text-white transition-all"><i class="fab fa-youtube"></i></a>
+              <a href="https://wa.me/252613656655?text=Salaan%20Sayid%2C%20waan%20jeclaan%20lahaa%20inaan%20kaala%20hadlo%20mashruuc" target="_blank" rel="noopener" class="social-icon w-12 h-12 rounded-full bg-gray-100 dark:bg-gray-700 flex items-center justify-center hover:bg-green-500 hover:text-white transition-all"><i class="fab fa-whatsapp"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 px-6 bg-gray-900 text-gray-300">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-xl font-bold text-white mb-4">Sayid Omar</h3>
+          <p data-i18n="footer_about">
+            Full-stack developer creating digital solutions that bridge technology and business needs.
+          </p>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4" data-i18n="footer_links">Quick Links</h4>
+          <ul class="space-y-2">
+            <li><a href="#home" class="hover:text-accent transition-colors" data-i18n="nav_home">Home</a></li>
+            <li><a href="#about" class="hover:text-accent transition-colors" data-i18n="nav_about">About</a></li>
+            <li><a href="#projects" class="hover:text-accent transition-colors" data-i18n="nav_projects">Projects</a></li>
+            <li><a href="#contact" class="hover:text-accent transition-colors" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4" data-i18n="footer_services">Services</h4>
+          <ul class="space-y-2">
+            <li><a href="#services" class="hover:text-accent transition-colors" data-i18n="svc_web_title">Web Development</a></li>
+            <li><a href="#services" class="hover:text-accent transition-colors" data-i18n="svc_app_title">Mobile Apps</a></li>
+            <li><a href="#services" class="hover:text-accent transition-colors" data-i18n="svc_ui_title">UI/UX Design</a></li>
+            <li><a href="#services" class="hover:text-accent transition-colors" data-i18n="svc_pay_title">Payment Integration</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="text-lg font-semibold text-white mb-4" data-i18n="footer_connect">Connect</h4>
+          <div class="flex space-x-4">
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-accent transition-colors"><i class="fab fa-github"></i></a>
+            <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition-colors"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/@SayidOmarIbrahim" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition-colors"><i class="fab fa-youtube"></i></a>
+            <a href="https://wa.me/252613656655" target="_blank" rel="noopener" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-green-500 transition-colors"><i class="fab fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="border-t border-gray-800 mt-10 pt-6 text-center">
+        <p>&copy; <span id="year"></span> Sayid Omar Ibrahim. <span data-i18n="rights">All rights reserved.</span></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/252613656655?text=Salaan%20Sayid%2C%20waan%20jeclahay%20inaan%20kaala%20hadlo%20mashruuc" target="_blank" rel="noopener"
+     class="fixed bottom-8 left-8 w-12 h-12 rounded-full bg-green-500 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform" title="WhatsApp">
+    <i class="fab fa-whatsapp text-2xl"></i>
+  </a>
+
+  <!-- Back to Top Button -->
+  <button id="back-to-top" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-accent text-white hidden shadow-lg hover:bg-blue-700 transition-colors">
+    <i class="fas fa-arrow-up"></i>
+  </button>
+
+  <!-- JavaScript (i18n + CV + form + UI) -->
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Typewriter (supports dynamic language switch)
+    let typewriterText = ["Web Developer","PHP Expert","Flutter Enthusiast","Problem Solver"];
+    let part = 0, offset = 0, isDeleting = false, currentText = "";
+    const twEl = document.getElementById('typewriter');
+    function typeWriter() {
+      const fullText = typewriterText[part];
+      if (isDeleting) { currentText = fullText.substring(0, offset - 1); offset--; }
+      else { currentText = fullText.substring(0, offset + 1); offset++; }
+      twEl.textContent = currentText;
+      if (!isDeleting && currentText === fullText) { isDeleting = true; setTimeout(typeWriter, 1400); }
+      else if (isDeleting && currentText === "") { isDeleting = false; part = (part + 1) % typewriterText.length; setTimeout(typeWriter, 400); }
+      else { const delay = isDeleting ? 40 : 120; setTimeout(typeWriter, delay); }
+    }
+
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      localStorage.setItem('darkMode', document.documentElement.classList.contains('dark'));
+    });
+    if (localStorage.getItem('darkMode') === 'true' || (!localStorage.getItem('darkMode') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+
+    // Counters
+    const counters = document.querySelectorAll('.counter');
+    const speed = 200;
+    function animateCounters() {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const count = +counter.innerText;
+        const increment = target / speed;
+        if (count < target) {
+          counter.innerText = Math.ceil(count + increment);
+          setTimeout(animateCounters, 1);
+        } else {
+          counter.innerText = target;
+        }
+      });
+    }
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { animateCounters(); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.5 });
+    document.querySelector('#about').querySelector('.grid').querySelectorAll('.glass-card').forEach(card => observer.observe(card));
+
+    // Testimonial Carousel
+    let currentTestimonial = 0;
+    const testimonialContainer = document.getElementById('testimonial-carousel');
+    const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+    const testimonialDots = document.querySelectorAll('.testimonial-dot');
+    function showTestimonial(index) {
+      testimonialContainer.style.transform = `translateX(-${index * 100}%)`;
+      testimonialDots.forEach((dot, i) => dot.classList.toggle('active', i === index));
+      currentTestimonial = index;
+    }
+    document.getElementById('testimonial-prev').addEventListener('click', () => showTestimonial((currentTestimonial - 1 + testimonialSlides.length) % testimonialSlides.length));
+    document.getElementById('testimonial-next').addEventListener('click', () => showTestimonial((currentTestimonial + 1) % testimonialSlides.length));
+    testimonialDots.forEach(dot => dot.addEventListener('click', () => showTestimonial(parseInt(dot.getAttribute('data-index')))));
+    setInterval(() => showTestimonial((currentTestimonial + 1) % testimonialSlides.length), 7000);
+
+    // Back to Top
+    const backToTopButton = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => { if (window.scrollY > 300) backToTopButton.classList.remove('hidden'); else backToTopButton.classList.add('hidden'); });
+    backToTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Contact Form Submit -> contact.php
+    document.getElementById('contact-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) { alert(currentLang === 'so' ? 'Fadlan buuxi dhammaan foomka.' : 'Please fill in all fields.'); return; }
+
+      const form = new FormData();
+      form.append('name', name);
+      form.append('email', email);
+      form.append('message', message);
+
+      try {
+        const res = await fetch('contact.php', { method: 'POST', body: form });
+        const data = await res.json();
+        if (data.ok) {
+          alert(currentLang === 'so' ? 'Fariinta waa la diray. Waad mahadsan tahay!' : 'Message sent successfully! Thank you.');
+          this.reset();
+        } else { alert((currentLang === 'so' ? 'Khalad ayaa dhacay: ' : 'Error: ') + (data.error || '')); }
+      } catch (err) {
+        alert(currentLang === 'so' ? 'Xiriir lama helin. Isku day mar kale.' : 'Network error. Please try again.');
+      }
+    });
+
+    // CV Generator (jsPDF)
+    document.getElementById('btn-cv').addEventListener('click', () => {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+      const isSO = currentLang === 'so';
+
+      const name = 'Sayid Omar Ibrahim';
+      const title = isSO ? 'Horumariye Full‑Stack' : 'Full‑Stack Developer';
+      doc.setFont('helvetica', 'bold'); doc.setFontSize(22);
+      doc.text(name, 20, 20);
+      doc.setFont('helvetica', 'normal'); doc.setFontSize(12);
+      doc.text(title, 20, 28);
+
+      // Contacts
+      doc.setFont('helvetica', 'bold'); doc.text(isSO ? 'Xogta Xiriirka' : 'Contact', 20, 40);
+      doc.setFont('helvetica', 'normal');
+      doc.text('Email: hello@sayidomar.com', 20, 47);
+      doc.text('WhatsApp: +252 61 123 4567', 20, 54);
+      doc.text('Mogadishu, Somalia', 20, 61);
+
+      // Skills
+      doc.setFont('helvetica', 'bold'); doc.text(isSO ? 'Xirfadaha' : 'Skills', 20, 75);
+      doc.setFont('helvetica', 'normal');
+      doc.text('PHP, Laravel, MySQL, JavaScript, React, Flutter, Firebase', 20, 82);
+
+      // Experience / Projects
+      doc.setFont('helvetica', 'bold'); doc.text(isSO ? 'Khibrad & Mashaariic' : 'Experience & Projects', 20, 96);
+      doc.setFont('helvetica', 'normal');
+      doc.text('- E-Commerce Dashboard (PHP, MySQL, JS)', 20, 103);
+      doc.text('- EVC Plus Mobile (Flutter, Firebase)', 20, 110);
+      doc.text('- Mogadishu Real Estate (MERN)', 20, 117);
+
+      // Footer
+      doc.setFontSize(10);
+      doc.text((isSO ? 'CV si otomaatig ah loo abuuray' : 'CV generated automatically') + ' — ' + new Date().toISOString().split("T")[0], 20, 285);
+      doc.save('Sayid_Omar_Ibrahim_CV.pdf');
+    });
+
+    // i18n Dictionary
+    const i18n = {
+      en: {
+        nav_home:"Home", nav_about:"About", nav_skills:"Skills", nav_projects:"Projects", nav_contact:"Contact",
+        hello_im:"HELLO, I'M",
+        hero_blurb:"Full-Stack Web Developer specializing in PHP, MySQL, JavaScript, and Flutter. Building impactful digital solutions with clean code and intuitive design.",
+        btn_hire:"Hire Me (WhatsApp)", btn_cv:"Download CV",
+        about_title_1:"About", about_title_2:"Me", who_am_i:"Who am I?",
+        about_p1:"I'm Sayid Omar Ibrahim, a passionate full-stack developer from Somalia with expertise in building modern web applications and mobile solutions. My journey in tech began when I was 16, and since then I've honed my skills across multiple stacks.",
+        about_p2:"I take pride in writing clean, efficient code and creating user-friendly interfaces. When I'm not coding, you can find me contributing to open-source projects, learning new technologies, or helping other developers grow.",
+        about_p3:"Alhamdulillah, my work has helped businesses across Somalia digitize their operations and reach wider audiences through custom e-commerce solutions.",
+        kpi_years:"Years Experience", kpi_projects:"Projects Completed", kpi_clients:"Happy Clients",
+        skills_title:"My <span class='text-accent'>Skills</span>",
+        skills_blurb:"Here are the technologies I work with regularly to bring digital products to life.",
+        technical_skills:"Technical Skills", other_skills:"Other Skills",
+        projects_title:"Recent <span class='text-accent'>Projects</span>",
+        projects_blurb:"Some of my featured work. Each project represents unique challenges and solutions.",
+        proj1_title:"E-Commerce Dashboard", proj1_desc:"Comprehensive admin dashboard for Somali e-commerce platform with real-time analytics and order management.",
+        proj2_title:"EVC Plus Mobile", proj2_desc:"Mobile application for seamless EVC Plus money transfers with biometric authentication and transaction history.",
+        proj3_title:"Mogadishu Real Estate", proj3_desc:"Property listing platform for Mogadishu with advanced search, virtual tours, and secure messaging.",
+        live_demo:"Live Demo",
+        services_title:"My <span class='text-accent'>Services</span>",
+        services_blurb:"Professional services tailored to meet your digital needs and business goals.",
+        svc_web_title:"Web Development", svc_web_desc:"Custom websites and web applications built with modern technologies, optimized for performance and user experience.",
+        svc_ecom_title:"E-commerce Systems", svc_ecom_desc:"Complete online store solutions with payment gateways, inventory management, and mobile responsiveness.",
+        svc_pay_title:"Payment Integration", svc_pay_desc:"Secure integration of local payment solutions like EVC Plus, E-Dahab, and international payment gateways.",
+        svc_admin_title:"Admin Dashboards", svc_admin_desc:"Powerful admin interfaces with data visualization, user management, and business intelligence features.",
+        svc_app_title:"Android Apps", svc_app_desc:"Native mobile applications developed with Flutter for seamless performance across all devices.",
+        svc_ui_title:"UI/UX Design", svc_ui_desc:"Beautiful and intuitive user interfaces designed to enhance usability and maximize user engagement.",
+        testimonials_title:"Client <span class='text-accent'>Testimonials</span>",
+        testimonials_blurb:"What people say about working with me and the results they achieved.",
+        contact_title:"Get In <span class='text-accent'>Touch</span>",
+        contact_blurb:"Have a project in mind or want to discuss potential collaboration? I'd love to hear from you.",
+        label_name:"Your Name", label_email:"Email Address", label_message:"Your Message", btn_send:"Send Message",
+        contact_info:"Contact Information", location:"Location",
+        footer_about:"Full-stack developer creating digital solutions that bridge technology and business needs.",
+        footer_links:"Quick Links", footer_services:"Services", footer_connect:"Connect", rights:"All rights reserved."
+      },
+      so: {
+        nav_home:"Bogga Hore", nav_about:"Ku Saabsan", nav_skills:"Xirfadaha", nav_projects:"Mashaariic", nav_contact:"Xiriir",
+        hello_im:"ASC, ANIGU WAA",
+        hero_blurb:"Horumariye Full‑Stack oo ku takhasusay PHP, MySQL, JavaScript iyo Flutter. Waxaan dhisaa xalal dijitaal ah oo nadiif iyo fudayd ku shaqeeya.",
+        btn_hire:"I Kiro (WhatsApp)", btn_cv:"Soo degso CV",
+        about_title_1:"Ku", about_title_2:"Saabsan", who_am_i:"Yaan ahay?",
+        about_p1:"Waxaan ahay Sayid Omar Ibrahim, horumariye full‑stack ah oo ka socda Soomaaliya, khibrad u leh dhismaha web apps casri ah iyo xalal moobil. Socdaalkayga tiknoolajiyada wuxuu bilaabmay anigoo 16 jir ah.",
+        about_p2:"Waxaan jeclahay kood nadiif ah iyo interfaces fudud. Markaan koodinayn, waxaan ka qeybqaataa open‑source, barashada tignoolajiyo cusub, iyo caawinta horumariyeyaasha kale.",
+        about_p3:"Alhamdulillah, shaqadaydu waxay ka caawisay ganacsiyo badan oo Soomaaliyeed inay si dijital ah u shaqeeyaan oo ay gaaraan dad badan iyada oo loo marayo e‑commerce xalkayga.",
+        kpi_years:"Sano Khibrad", kpi_projects:"Mashaariic La Dhameeyay", kpi_clients:"Macaamiil Faraxsan",
+        skills_title:"<span class='text-accent'>Xirfadahayga</span>",
+        skills_blurb:"Kuwani waa tignoolajiyada aan si joogto ah ugu adeegsado dhismaha alaabooyinka dijitaalka ah.",
+        technical_skills:"Xirfado Farsamo", other_skills:"Xirfado Kale",
+        projects_title:"<span class='text-accent'>Mashaariicda</span> Ugu Dambeeyay",
+        projects_blurb:"Qaar ka mid ah shaqadayda la xushay. Mid kasta wuxuu xanbaarsan yahay caqabado iyo xalal gaar ah.",
+        proj1_title:"Dashboard E‑Commerce", proj1_desc:"Dashboard maamul oo dhammaystiran oo leh analytics waqtiga-dhabta iyo maaraynta dalabka.",
+        proj2_title:"EVC Plus Mobile", proj2_desc:"App moobil oo lacag diris EVC Plus ah, biometric iyo taariikh hawlgallo.",
+        proj3_title:"Guryaha Muqdisho", proj3_desc:"Madal guryo oo leh raadinta horumarsan, dalxiisyo muuqaal ah, iyo fariin ammaan ah.",
+        live_demo:"Tijaabi Toos",
+        services_title:"<span class='text-accent'>Adeegyadayda</span>",
+        services_blurb:"Adeegyo xirfadeed oo loo habeeyay baahiyahaaga iyo yoolalka ganacsiga.",
+        svc_web_title:"Horumarinta Webka", svc_web_desc:"Websaydho iyo web apps casri ah oo waxqabadkooda iyo waayo-aragnimadooda la hagaajiyay.",
+        svc_ecom_title:"Nidaamyo E‑commerce", svc_ecom_desc:"Dukaan online buuxa oo leh payment gateways, keydin, iyo responsivness.",
+        svc_pay_title:"Isku-xiridda Bixinta", svc_pay_desc:"Isku-darka EVC Plus, E‑Dahab iyo albaabo caalami ah si ammaan ah.",
+        svc_admin_title:"Dashboards Maamul", svc_admin_desc:"Interface maamul awood leh oo leh xog-ururin iyo warbixinno.",
+        svc_app_title:"Apps Android", svc_app_desc:"Barnaamijyo Flutter ah oo si siman ugu shaqeeya qalab kasta.",
+        svc_ui_title:"Naqshad UI/UX", svc_ui_desc:"Muuqaal qurux badan oo fududeeya isticmaalka isla markaana kordhiya ka-qaybgalka.",
+        testimonials_title:"Fikirrada <span class='text-accent'>Macaamiisha</span>",
+        testimonials_blurb:"Waa tan waxa ay dadka ka yiraahdaan la shaqeyntayda iyo natiijooyinkii ay heleen.",
+        contact_title:"La <span class='text-accent'>Xiriir</span>", contact_blurb:"Ma haysaa mashruuc? Aan ka wada hadalno.",
+        label_name:"Magacaaga", label_email:"Iimaylkaaga", label_message:"Fariintaada", btn_send:"Dir Fariin",
+        contact_info:"Macluumaadka Xiriirka", location:"Goobta",
+        footer_about:"Horumariye full‑stack ah oo sameeya xalal isku xira tiknoolajiga iyo ganacsiga.",
+        footer_links:"Xiriir Degdeg ah", footer_services:"Adeegyo", footer_connect:"La Xiriir", rights:"Xuquuqdu way dhowran tahay."
+      }
+    };
+    let currentLang = localStorage.getItem('lang') || 'en';
+
+    function applyI18n(lang) {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (i18n[lang][key]) el.innerHTML = i18n[lang][key];
+      });
+      // Typewriter words
+      typewriterText = (lang === 'so')
+        ? ["Horumariye Web","Khabiir PHP","Jecel Flutter","Xal-u-helid"]
+        : ["Web Developer","PHP Expert","Flutter Enthusiast","Problem Solver"];
+      currentLang = lang;
+      localStorage.setItem('lang', lang);
+    }
+
+    // Buttons
+    document.getElementById('btn-so').addEventListener('click', () => applyI18n('so'));
+    document.getElementById('btn-en').addEventListener('click', () => applyI18n('en'));
+
+    // Smooth scrolling for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length > 1) { e.preventDefault(); document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); }
+    }));
+
+    // Initialize
+    window.onload = function() {
+      applyI18n(currentLang);
+      setTimeout(typeWriter, 600);
+    };
+  </script>
+</body>
+</html>
